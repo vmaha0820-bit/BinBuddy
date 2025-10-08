@@ -1,0 +1,800 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BinBuddy</title>
+  <link rel="icon" href="{% static 'images/icon.jpeg' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header.navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      animation: fadeInDown 0.8s ease;
+    }
+
+   /* Logo container */
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* increased gap for better spacing */
+  animation: fadeIn 1.5s ease-out; /* animation for the whole logo */
+}
+
+/* Logo title styling */
+.logo-title h1 {
+  font-size: 2rem; /* increased font size for better visibility */
+  font-family: 'Kaushan Script', cursive;
+  margin: 0;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+  display: inline-block;
+  position: relative;
+  animation: colorChange 3s ease-in-out infinite; /* apply color change animation */
+}
+
+/* Half color text effect */
+.logo-title h1 span {
+  display: inline-block;
+}
+
+.logo-title h1 span:first-child {
+  color: #ff5e62; /* First half color */
+  animation: firstColorChange 3s ease-in-out infinite; /* animate the first half */
+}
+
+.logo-title h1 span:last-child {
+  color: #66bb6a; /* Second half color */
+  animation: secondColorChange 3s ease-in-out infinite; /* animate the second half */
+}
+
+/* Hover effect for logo title */
+.logo-title h1:hover {
+  transform: scale(1.05); /* slightly enlarge on hover */
+  text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.3); /* stronger shadow on hover */
+}
+
+/* Circle icon styling */
+.logo-title .icon {
+  width: 60px; /* size of the circle */
+  height: 60px;
+  border-radius: 50%; /* circular shape */
+  background-color: #2e7d32;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* Ensures image stays inside circle */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease-in-out; /* smooth transition for hover effect */
+}
+
+.logo-title .icon img {
+  width: 100%; /* makes the image take up the full circle */
+  height: auto;
+}
+
+/* Hover effect for circle icon */
+.logo-title .icon:hover {
+  background-color: #66bb6a; /* change background color on hover */
+  transform: scale(1.1); /* slightly enlarge the circle on hover */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); /* stronger shadow on hover */
+}
+
+/* Animation for fading in */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* First half color change animation */
+@keyframes firstColorChange {
+  0% {
+    color: #ff5e62;
+  }
+  50% {
+    color: #ffb199;
+  }
+  100% {
+    color: #ff5e62;
+  }
+}
+
+/* Second half color change animation */
+@keyframes secondColorChange {
+  0% {
+    color: #66bb6a;
+  }
+  50% {
+    color: #ffb74d;
+  }
+  100% {
+    color: #66bb6a;
+  }
+}
+
+    .navbar-right a {
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      color: white;
+    }
+
+    .navbar-right a:hover {
+      background-color: #e0e0e0;
+    }
+    
+    .navbar-right-a a {
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      color: white;
+      margin-right: 25px;
+    }
+
+    .navbar-right a:hover {
+      background-color: #e0e0e0;
+    }
+
+    .signup-btn,
+.login-btn {
+  background: linear-gradient(135deg, #2e7d32, #66bb6a);
+  color: white;
+  font-weight: bold;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.signup-btn::before,
+.login-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2); /* changed to black with a translucent effect */
+  z-index: 0;
+  transition: all 0.4s ease;
+}
+
+.signup-btn:hover::before,
+.login-btn:hover::before {
+  left: 0;
+  background: rgba(0, 0, 0, 0.7); /* background changes to darker black */
+}
+
+.signup-btn:hover,
+.login-btn:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.signup-btn span,
+.login-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+    /* Animation Keyframes */
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.side-text {
+  position: absolute;
+  top: 25%;
+  left: 5%;
+  font-size: 2rem;
+  color:white;
+  font-family: 'Kaushan Script', cursive;
+  z-index: 10;
+  max-width: 400px;
+  opacity: 0;
+  animation: slideIn 2s ease-out forwards;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.side-text h3 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.95);
+  animation: slideIn 2s ease-out forwards;
+}
+
+.side-text p {
+  animation: slideIn 2s ease-out forwards;
+}
+
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 500px; /* Adjust to desired section height */
+  overflow: hidden;
+}
+
+.section-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: -1;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+    .start-section {
+      position: absolute;
+      top: 60%;
+      left: 5%;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      margin-bottom: 50px;
+    }
+
+    .start-btn {
+      background: linear-gradient(135deg, #2e7d32, #66bb6a);
+      color: white;
+      font-weight: bold;
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: all 0.4s ease-in-out;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      margin-top: 20px;
+      animation: fadeInUp 1.5s ease-in-out;
+    }
+
+    .start-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: skewX(-25deg);
+      transition: left 0.5s ease-in-out;
+    }
+
+    .start-btn:hover::before {
+      left: 120%;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .statistics-inline {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin: 2rem auto;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.stat-card {
+  background: #f4f4f4;
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  width: 230px;
+  height: 300px;
+  text-align: center;
+  transition: transform 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+    .stat-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat-card h3 {
+      font-size: 2rem;
+      color: #2e7d32;
+      margin: 0;
+    }
+
+    .stat-card p {
+      margin-top: 0.4rem;
+      font-size: 1rem;
+      color: #555;
+    }
+
+    .stat-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .contact-wrapper {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      max-width: 40%;
+      margin: 1000px;
+      min-width: 400px;
+      margin-left: 20px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+      padding: 40px;
+      color: white;
+      flex-wrap: wrap;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      min-height: 400px;
+    }
+    
+    .contact-section .form-container {
+      flex: 1;
+    }
+
+    .contact-section .form-container input,
+    .contact-section .form-container textarea {
+      width: 95%;
+      padding: 20px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .contact-section .form-container button {
+      background: green;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      width: 50%;
+      margin: 20px auto 0;
+      display: block;
+    }
+
+    .contact-section .info-container {
+      flex: 1;
+    }
+
+    .contact-section .info-container h3 {
+      margin-top: 0;
+      color: orange;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 100px;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-50%); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .start-section {
+        top: 50%;
+      }
+
+      .statistics-inline {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .stat-card {
+        width: 100%;
+        height: auto;
+      }
+
+      .contact-wrapper {
+        flex-direction: column;
+      }
+    }
+
+    .additional-info {
+      width: 55%;
+    }
+
+    .info-group {
+  display: flex;
+  gap: 110px;
+  margin-left: 600px;
+  margin-top: 20px;
+}
+
+.address-section {
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
+  max-width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+.address-section h2,
+.contact-info h2,
+.email-info h2 {
+  font-size: 1.8rem;
+  color: #556B2F;
+  margin-bottom: 10px;
+}
+
+.contact-info p,
+.email-info p {
+  font-size: 1rem;
+  color: #555;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.address-section p {
+  font-size: 1rem;
+  color: #555;
+  margin: 0;
+  line-height: 1.5;
+  
+}
+
+.email-info{
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
+  max-width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  margin-left:40px;
+}
+
+.contact-info{
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
+  max-width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  margin-left:50px;
+}
+
+
+.square-box-container {
+  margin-left: 600px;
+  margin-top: 70px;
+  display: flex;
+  gap: 100px;
+}
+
+.square-link {
+  text-decoration: none;
+}
+
+.square-box {
+  width: 120px;
+  height: 120px;
+  background-color: transparent;
+  border: 2px solid #000000;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 10px;
+}
+
+.square-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.square-box img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.square-box p {
+  font-size: 1rem;
+  margin: 0;
+  color: #000000;
+  font-weight: bold;
+}
+.messages {
+        list-style: none;
+        padding: 10px;
+        margin: 10px 0;
+    }
+    .messages li {
+        background: #d4edda;
+        color: #155724;
+        padding: 10px;
+        border-left: 5px solid #28a745;
+        margin-bottom: 5px;
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="logo-title">
+      <div class="icon">
+        <img src="{% static 'images/icon.jpeg' %}" alt="BinBuddy Logo">
+      </div>
+      <h1><span>Bin</span><span>Buddy</span></h1>
+      </div>
+    
+    <div class="navbar-right-a">
+      <a href="{% url 'login' %}" class="login-btn" ><span>Login</span></a>
+      
+    </div>
+    <div class="navbar-right">
+      <a href="{% url 'register' %}" class="signup-btn"><span>Sign Up</span></a>
+    </div>
+    
+  </header>
+
+  <!-- Hero Text -->
+  <!-- Background Video -->
+  <div class="video-wrapper">
+    <video autoplay muted loop class="section-video">
+      <source src="{% static 'videos/home-ved.mp4' %}" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  
+
+<!-- Dark overlay -->
+<div class="overlay"></div>
+
+<!-- Foreground content -->
+<div class="side-text">
+  <h3>From Trash to Treasure</h3>
+  <p>Paving the Path to a Cleaner, Greener World.</p>
+</div>
+
+<!-- Get Started -->
+<div class="start-section">
+  <a href="{% url 'awareness' %}" class="start-btn">
+    <i class="fas fa-recycle"></i> Get Started
+  </a>
+</div>
+
+
+  <!-- Stats -->
+  <div class="statistics-inline">
+    <div class="stat-card"><img src="{% static 'images/collected-waste.jpeg' %}" alt="Waste Collected"><h3 class="counter" data-target="7200000">0</h3><p>Tons of Waste Collected</p></div>
+    <div class="stat-card"><img src="{% static 'images/recycled-waste.jpeg' %}" alt="Recycled Waste"><h3 class="counter" data-target="3500000">0</h3><p>Recycled Waste (in Tons)</p></div>
+    <div class="stat-card"><img src="{% static 'images/hazardous-waste.jpeg' %}" alt="Hazardous Waste"><h3 class="counter" data-target="1200000">0</h3><p>Hazardous Waste Managed</p></div>
+    <div class="stat-card"><img src="{% static 'images/recycling-efficiency.jpeg' %}" alt="Recycling Efficiency"><h3 class="counter" data-target="85">0</h3><p>Recycling Efficiency (%)</p></div>
+  </div>
+
+  <!-- Contact Section -->
+  <div id="contact" class="contact-section">
+  <div class="contact-wrapper">
+    <div class="form-container">
+      <h2 style="text-align: center; margin-bottom: 20px;">Contact Us</h2>
+      <form method="POST" action="{% url 'contact' %}">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+        {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+            <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>
+                {{ message }}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+      </form>
+
+    </div>
+   
+
+  </div>
+</div>
+
+    <div class="additional-info">
+        <div class="info-group">
+          <div class="address-section">
+            <h2>Address</h2>
+            <p>103/11, Srinagar, near Dmart</p>
+            <p>Sunkudhkatte, Bengaluru-560091</p>
+          </div>
+      
+          <div class="contact-info">
+            <h2>Contact</h2>
+            <p><strong>Phone:</strong> <a href="tel:+919876543210" style="color: black; text-decoration: none;">+91 98765 43210</a></p>
+          </div>
+      
+          <div class="email-info">
+            <h2>Email</h2>
+            <p>
+              <strong>Email:</strong>
+              <a href="mailto:binbuddy11620@gmail.com" style="color: black; text-decoration: none;">
+                binbuddy11620@gmail.com
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="square-box-container">
+        <a href="https://www.facebook.com/share/1ByMdzpGJm/" target="_blank" class="square-link">
+          <div class="square-box">
+            <img src="{% static 'images/Facebook.png' %}" alt="Facebook" class="square-box-img">
+            <p>Facebook</p>
+          </div>
+        </a>
+      
+        <a href="https://www.instagram.com/bin_buddy._?igsh=MWNhOWhyb2c3a3Zlcw==." target="_blank" class="square-link">
+          <div class="square-box">
+            <img src="{% static 'images/Instagram.jpeg' %}" alt="Instagram" class="square-box-img">
+            <p>Instagram</p>
+          </div>
+        </a>
+      
+        <a href="https://youtube.com/@binbuddy-d8t3q?si=zzYMt_ytK7snwjBz" target="_blank" class="square-link">
+          <div class="square-box">
+            <img src="{% static 'images/YouTube.png' %}" alt="YouTube" class="square-box-img">
+            <p>YouTube</p>
+          </div>
+        </a>
+      </div>
+      
+      
+      
+      
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="background-color: #E6FFF5; color: #2E7D32; padding: 1rem; text-align: center;">
+    &copy; 2025 BinBuddy. All rights reserved.
+  </footer>
+  
+  
+  
+  
+
+  <!-- JS Counter -->
+  <script>
+    const counters = document.querySelectorAll('.counter');
+    const statCards = document.querySelectorAll('.stat-card');
+
+    const animateStatsOnScroll = () => {
+      const windowHeight = window.innerHeight;
+      statCards.forEach(card => {
+        const cardTop = card.getBoundingClientRect().top;
+        if (cardTop < windowHeight * 0.85) {
+          card.classList.add('visible');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', animateStatsOnScroll);
+    animateStatsOnScroll();
+
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = target / 100;
+
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(updateCount, 20);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCount();
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+        event.preventDefault(); // Prevent actual form submission
+        document.getElementById("alertBox").style.display = "block";
+    });
+  </script>
+  
+
+</body>
+</html>

@@ -1,0 +1,450 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BinBuddy - Login</title>
+  <link rel="icon" href="{% static 'images/icon.jpeg' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet">
+
+  <style>
+    html, body {
+      scroll-behavior: smooth;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background:#fffaf3;
+    }
+
+    header.navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      animation: fadeInDown 0.8s ease;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    .logo-title h1 {
+      font-size: 2rem;
+      font-family: 'Kaushan Script', cursive;
+      margin: 0;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+      display: inline-block;
+      position: relative;
+      animation: colorChange 3s ease-in-out infinite;
+    }
+
+    .logo-title h1 span:first-child {
+      color: #ff5e62;
+      animation: firstColorChange 3s ease-in-out infinite;
+    }
+
+    .logo-title h1 span:last-child {
+      color: #66bb6a;
+      animation: secondColorChange 3s ease-in-out infinite;
+    }
+
+    .logo-title h1:hover {
+      transform: scale(1.05);
+      text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo-title .icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: #2e7d32;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .logo-title .icon img {
+      width: 100%;
+      height: auto;
+    }
+
+    .logo-title .icon:hover {
+      background-color: #66bb6a;
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #2e7d32;
+      font-size: large;
+      font-weight: bold;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    nav ul li a .home-text {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      margin-left: 10px;
+      font-size: large;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #e0e0e0;
+      transform: scale(1.05);
+    }
+
+    nav ul li a:hover .home-text {
+      opacity: 1;
+    }
+
+    nav ul li a .home-icon {
+      width: 34px;
+      height: 34px;
+      transition: transform 0.3s ease;
+    }
+
+    nav ul li a:hover .home-icon {
+      transform: rotate(360deg);
+    }
+
+    .main-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+      padding: 20px;
+    }
+
+    .login-wrapper {
+      display: flex;
+      width: 80%;
+      max-width: 1000px;
+      border-radius: 12px;
+      overflow: hidden;
+      animation: fadeInUp 1s ease;
+      background: linear-gradient(to bottom, #80d8ff, #00bfff);
+      min-height: 500px;
+      box-shadow: 0 0 25px rgba(0, 191, 255, 0.7);
+      transform: scale(1);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .login-wrapper:hover {
+      transform: scale(1.05);
+    }
+
+    .left-section, .right-section {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .left-section {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: #00bfff;
+      color: white;
+      animation: fadeInLeft 1s ease-in-out;
+      text-align: center;
+    }
+
+    .left-section h2 {
+      font-size: 2em;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .left-section p {
+      color: white;
+      font-size: 1.1em;
+      margin-bottom: 20px;
+    }
+
+    .register-btn {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      transition: all 0.3s ease;
+      width: fit-content;
+    }
+
+    .register-btn:hover {
+      background-color: #00bfff;
+      color: white;
+      box-shadow: 0 0 15px #00bfff;
+    }
+
+    .right-section {
+      background-color: white;
+      color: black;
+      border-radius: 0 12px 12px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .right-section h3 {
+      font-size: 2em;
+      color: black;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* General form spacing */
+form {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.input-group {
+  position: relative;
+  margin: 30px 0;
+  width: 100%;
+  max-width: 300px;
+  z-index: 0;
+  border-radius: 12px;
+  padding: 2px;
+}
+
+.input-group::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 12px;
+  padding: 2px;
+  background: linear-gradient(45deg, #0051ff, #00c3ff, #0051ff);
+  background-size: 300% 300%;
+  z-index: -1;
+  animation: borderMove 3s ease infinite;
+}
+
+@keyframes borderMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.input-group input {
+  width: 82%;
+  padding: 10px 35px 10px 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  background: white;
+  position: relative;
+  z-index: 1;
+}
+
+.input-group label {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  background: #fff;
+  padding: 1px 5px;
+  transition: transform 0.3s ease, color 0.3s ease;
+  pointer-events: none;
+  color: #999;
+  z-index: 2;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  transform: translateY(-25px);
+  color: #0051ff;
+}
+
+
+
+
+
+
+
+ .login-btn {
+      background-color: #00bfff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .login-btn:hover {
+      background-color: #008ecc;
+      box-shadow: 0 0 15px #00bfff;
+    }
+
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-50%); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes firstColorChange {
+      0% { color: #ff5e62; }
+      50% { color: #ffb199; }
+      100% { color: #ff5e62; }
+    }
+
+    @keyframes secondColorChange {
+      0% { color: #66bb6a; }
+      50% { color: #ffb74d; }
+      100% { color: #66bb6a; }
+    }
+
+    @media (max-width: 768px) {
+      .start-section {
+        top: 50%;
+      }
+    }
+    
+  </style>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo-title">
+    <div class="icon">
+      <img src="{% static 'images/icon.jpeg' %}" alt="BinBuddy Logo">
+    </div>
+    <h1><span>Bin</span><span>Buddy</span></h1>
+  </div>
+  <nav>
+    <ul>
+      <li>
+        <a href="{% url 'front' %}">
+          <img src="{% static 'images/building.png' %}" alt="Home Icon" class="home-icon">
+          <span class="home-text">Home</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<div class="main-container">
+  <div class="login-wrapper">
+    <div class="left-section">
+      <h2>Hello Welcome!!!</h2>
+      <p>Don't have an account?</p>
+      <a href="{% url 'register' %}" class="register-btn">Register</a>
+    </div>
+    <div class="right-section">
+      <h3>Login</h3>
+      <form method="post">
+  {% csrf_token %}
+  
+  <div class="input-group">
+    <input type="text" name="username" id="username" placeholder=" " required>
+    <label for="username">Username</label>
+  </div>
+
+  <div class="input-group">
+    <input type="password" name="password" id="password" placeholder=" " required>
+    <label for="password">Password</label>
+  </div>
+
+
+   <a href="{% url 'home' %}" class="login-btn" style="display: inline-block; text-align: center;">Login</a></form>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2025 Garbage Management. All rights reserved.</p>
+</footer>
+
+</body>
+<script>
+      // Auto fade out messages after 3 seconds
+    window.onload = function() {
+        setTimeout(function() {
+            const messages = document.querySelectorAll('.alert');
+            messages.forEach(function(message) {
+                message.style.transition = "opacity 1s ease";
+                message.style.opacity = "0";
+                setTimeout(function() {
+                    message.remove();
+                }, 1000);  // Delay for fade out
+            });
+        }, 3000);  // Wait for 3 seconds before starting to fade out
+    };
+        document.getElementById("loginForm").addEventListener("submit", function(e) {
+            e.preventDefault(); // Stop actual form submission
+
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            if (username && password) {
+                alert("Login Successful! Redirecting to home page...");
+                window.location.href = "{% url 'home' %}";
+            } else {
+                alert("Please enter a valid username and password.");
+            }
+        });
+    </script>
+
+</html>

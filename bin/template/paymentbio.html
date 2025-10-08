@@ -1,0 +1,396 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BinBuddy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #e0f2f1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100%; /* Ensures the body takes up full height */
+      flex-direction: column; /* Ensures content is stacked vertically */
+      color: #333; /* Dark text color for readability */
+      overflow-x: hidden; /* Prevents horizontal scrolling */
+    }
+
+    .glass-container {
+      background: rgba(255, 255, 255, 0.9); /* Lighter background */
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+      border-radius: 20px;
+      padding: 40px;
+      width: 95%;
+      max-width: 500px;
+      color: #333; /* Dark text */
+      animation: fadeIn 1s ease-in-out;
+      margin-bottom: 30px; /* Ensure some spacing at the bottom */
+    }
+
+    @keyframes fadeIn {
+      0% {
+        transform: translateY(-10px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 25px;
+      color: #333; /* Dark color for headings */
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 16px 14px 14px 14px;
+      border-radius: 10px;
+      border: 1px solid #ccc; /* Light border */
+      background: #f1f1f1; /* Light background for inputs */
+      color: #333; /* Dark text */
+      font-size: 16px;
+      outline: none;
+      transition: background 0.3s ease;
+    }
+
+    .form-group label {
+      position: absolute;
+      top: 16px;
+      left: 14px;
+      color: rgba(0, 0, 0, 0.7);
+      font-size: 16px;
+      pointer-events: none;
+      transition: 0.3s ease;
+      background: #f4f7f6;
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    .form-group input:focus + label,
+    .form-group input:hover + label,
+    .form-group select:focus + label,
+    .form-group select:hover + label,
+    .form-group input:not(:placeholder-shown) + label {
+      top: -10px;
+      left: 10px;
+      font-size: 13px;
+      color: #00796b; /* Green color for focused labels */
+    }
+
+    .payment-methods {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0;
+    }
+
+    .payment-method {
+      flex: 1;
+      margin: 0 5px;
+      background: #e0f2f1; /* Light teal background */
+      padding: 14px;
+      text-align: center;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      color: #00796b; /* Green text */
+      font-weight: bold;
+    }
+
+    .payment-method:hover,
+    .payment-method.active {
+      background: #b2dfdb; /* Light teal hover effect */
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .payment-section {
+      margin-top: 10px;
+    }
+
+    .payment-section img {
+      display: block;
+      margin: 20px auto 0;
+      width: 200px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Soft shadow */
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(to right, #00b09b, #96c93d);
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      color: white;
+      font-weight: bold;
+      margin-top: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background: linear-gradient(to right, #009688, #8bc34a);
+    }
+
+    .result {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 16px;
+      color: #00796b; /* Green color for results */
+    }
+
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 13px;
+      color: #999;
+    }
+
+    .footer a {
+      color: #00796b;
+      text-decoration: none;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 10px;
+      color: #333;
+      text-align: center;
+      font-size: 22px;
+    }
+
+    .modal button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background-color: #4caf50;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .modal button:hover {
+      background-color: #45a049;
+    }
+
+    .active-label {
+      top: -10px;
+      left: 10px;
+      font-size: 13px;
+      color: #00796b;
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-container">
+    <h2>Payment</h2>
+
+    <div class="form-group">
+      <input type="text" id="name" required placeholder=" " />
+      <label for="name">Full Name</label>
+    </div>
+
+    <div class="form-group">
+      <input type="email" id="email" required placeholder=" " />
+      <label for="email">Email Address</label>
+    </div>
+
+    <div class="form-group">
+      <input type="tel" id="contact" required placeholder=" " />
+      <label for="contact">Contact Number</label>
+    </div>
+
+    <div class="form-group">
+      <input type="text" id="amount" readonly placeholder=" " />
+       <label for="amount" class="active-label">Total Amount (₹)</label>
+    </div>
+
+    <div class="payment-methods">
+      <div class="payment-method" onclick="selectPayment('upi', this)">UPI</div>
+      <div class="payment-method" onclick="selectPayment('card', this)">Card</div>
+    </div>
+
+    <div id="upiSection" class="payment-section hidden">
+      <p style="text-align:center;">Scan this QR to pay via UPI</p>
+      <img src="{% static 'images/qr.jpeg' %}" alt="UPI QR">
+    </div>
+
+    <div id="cardSection" class="payment-section hidden">
+      <div class="form-group">
+        <select id="cardType" required>
+          <option value="" disabled selected hidden></option>
+          <option value="debit">Debit Card</option>
+          <option value="credit">Credit Card</option>
+        </select>
+        <label for="cardType">Card Type</label>
+      </div>
+
+      <div class="form-group">
+        <input type="text" id="cardHolder" required placeholder=" " />
+        <label for="cardHolder">Cardholder Name</label>
+      </div>
+
+      <div class="form-group">
+        <input type="text" id="cardNumber" maxlength="16" required placeholder=" " />
+        <label for="cardNumber">Card Number</label>
+      </div>
+
+      <div class="form-group">
+        <input type="text" id="expiryDate" maxlength="5" required placeholder=" " />
+        <label for="expiryDate">Expiry Date (MM/YY)</label>
+      </div>
+
+      <div class="form-group">
+        <input type="text" id="cvv" maxlength="3" required placeholder=" " />
+        <label for="cvv">CVV</label>
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="processPayment()">Proceed to Pay</button>
+    <div class="result" id="paymentResult"></div>
+
+    <div class="footer">
+      <p>&copy; 2025 BinBuddy | <a href="#">Privacy</a> • <a href="#">Terms</a></p>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="modal">
+    <div class="modal-content">
+      <p>Payment Successful!</p>
+      <button onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const cost = sessionStorage.getItem("bioTotalCost");
+      document.getElementById("amount").value = cost || "0";
+    });
+
+    function selectPayment(method, element) {
+      document.querySelectorAll('.payment-method').forEach(btn => btn.classList.remove('active'));
+      element.classList.add('active');
+      document.getElementById("upiSection").classList.add("hidden");
+      document.getElementById("cardSection").classList.add("hidden");
+      if (method === 'upi') {
+        document.getElementById("upiSection").classList.remove("hidden");
+      } else if (method === 'card') {
+        document.getElementById("cardSection").classList.remove("hidden");
+      }
+    }
+
+    function processPayment() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let contact = document.getElementById("contact").value;
+    let amount = document.getElementById("amount").value;
+
+    if (!name || !email || !contact || !amount) {
+        document.getElementById("paymentResult").innerText = "Please fill in all fields.";
+        return;
+    }
+
+    // Simulate successful payment
+    document.getElementById("paymentResult").innerText = `Payment Successful! Total Paid: ₹${amount}. Redirecting to home...`;
+
+    setTimeout(() => {
+        window.location.href = "/home";
+    }, 2000);
+}
+
+
+    function showModal() {
+      document.getElementById("successModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("successModal").style.display = "none";
+      window.location.href = "/home"; // Redirect after closing modal
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        let cost = sessionStorage.getItem("bioTotalCost");
+        if (cost) {
+            document.getElementById("amount").value = cost;  // Set the total cost value in the input
+        } else {
+            document.getElementById("amount").value = "0";  // In case no cost is found
+        }
+    });
+
+    let selectedPaymentMethod = null;
+
+    function selectUPI(paymentMethod) {
+        selectedPaymentMethod = paymentMethod;
+        const methods = document.querySelectorAll('.payment-method');
+        methods.forEach(method => method.style.backgroundColor = "#3a7d44");
+        event.target.style.backgroundColor = "#388e3c";
+    }
+
+    function processPayment() {
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let contact = document.getElementById("contact").value;
+        let amount = document.getElementById("amount").value;
+
+        if (!name || !email || !contact || !amount) {
+            document.getElementById("paymentResult").innerText = "Please fill in all fields.";
+            return;
+        }
+         alert("Payment Successful!");
+
+    // Redirect to the homepage after the alert
+    window.location.href = "/home"; // Replace with your actual homepage URL
+  
+    }
+    </script>
+
+</body>
+</html>

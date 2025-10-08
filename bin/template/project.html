@@ -1,0 +1,358 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BinBuddy</title>
+  <link rel="icon" href="{% static 'images/icon.jpeg' %}" />
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100px;
+      padding: 0 2rem;
+      background-color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    .logo-title h1 {
+      font-size: 2rem;
+      font-family: 'Kaushan Script', cursive;
+      margin: 0;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+      display: inline-block;
+      animation: colorChange 3s ease-in-out infinite;
+    }
+
+    .logo-title h1 span:first-child {
+      color: #ff5e62;
+      animation: firstColorChange 3s ease-in-out infinite;
+    }
+
+    .logo-title h1 span:last-child {
+      color: #66bb6a;
+      animation: secondColorChange 3s ease-in-out infinite;
+    }
+
+    .logo-title .icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: #2e7d32;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .logo-title .icon img {
+      width: 100%;
+      height: auto;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #2e7d32;
+      font-size: large;
+      font-weight: bold;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    nav ul li a .home-text {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      margin-left: 10px;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #e0e0e0;
+      transform: scale(1.05);
+    }
+
+    nav ul li a:hover .home-text {
+      opacity: 1;
+    }
+
+    nav ul li a .home-icon {
+      width: 34px;
+      height: 34px;
+      transition: transform 0.3s ease;
+    }
+
+    nav ul li a:hover .home-icon {
+      transform: rotate(360deg);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top:0px;
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes firstColorChange {
+      0% {
+        color: #ff5e62;
+      }
+      50% {
+        color: #ffb199;
+      }
+      100% {
+        color: #ff5e62;
+      }
+    }
+
+    @keyframes secondColorChange {
+      0% {
+        color: #66bb6a;
+      }
+      50% {
+        color: #ffb74d;
+      }
+      100% {
+        color: #66bb6a;
+      }
+    }
+
+    .profile-container {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+    }
+
+    .profile-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .profile-icon:hover {
+      transform: scale(1.1);
+    }
+
+    .profile-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-dropdown {
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      width: 180px;
+      padding: 1rem;
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      transform: translateX(-20px);
+    }
+
+    .profile-dropdown p {
+      margin: 0 0 0.5rem 0;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    .profile-dropdown button {
+      width: 100%;
+      padding: 0.5rem;
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .profile-dropdown button:hover {
+      background-color: #66bb6a;
+    }
+
+    /* ✅ Waste Boxes Horizontal */
+    .waste-section {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 60px 20px;
+      flex-wrap: wrap;
+    }
+
+    .waste-box {
+      width: 280px;
+      height: 350px;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-top:40px;
+    }
+
+    .waste-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.8);
+      transition: transform 0.4s ease;
+    }
+
+    .waste-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    }
+
+    .waste-box:hover img {
+      transform: scale(1.1);
+      filter: brightness(1);
+    }
+
+    .waste-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+      pointer-events: none;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Profile Icon -->
+  <div class="profile-container">
+    <div class="profile-icon" onclick="toggleDropdown()">
+      <img src="{% static 'images/profile.png' %}" alt="Profile" />
+    </div>
+    <div class="profile-dropdown" id="profileDropdown">
+      <p>{{ request.user.username }}</p>
+      <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-title">
+      <div class="icon">
+        <img src="{% static 'images/icon.jpeg' %}" alt="BinBuddy Logo" />
+      </div>
+      <h1><span>Bin</span><span>Buddy</span></h1>
+    </div>
+    <nav>
+      <ul>
+        <li>
+          <a href="{% url 'home' %}" style="margin-right:600px;">
+            <img src="{% static 'images/building.png' %}" class="home-icon" />
+            <span class="home-text">Home</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ✅ Waste Category Horizontal Cards -->
+  <div class="waste-section">
+    <a href="{% url 'biodegradable' %}" class="waste-box">
+      <img src="{% static 'images/biodegradable.jpeg' %}" alt="Biodegradable Waste" />
+      <div class="waste-label">Biodegradable Waste</div>
+    </a>
+    <a href="{% url 'non-biodegradable' %}" class="waste-box">
+      <img src="{% static 'images/nonbiodegradable.jpeg' %}" alt="Non-Biodegradable Waste" />
+      <div class="waste-label">Non-Biodegradable Waste</div>
+    </a>
+    <a href="{% url 'haz' %}" class="waste-box">
+      <img src="{% static 'images/hazardous.jpeg' %}" alt="Hazardous Waste" />
+      <div class="waste-label">Hazardous Waste</div>
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Garbage Management. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function toggleDropdown() {
+      const dropdown = document.getElementById("profileDropdown");
+      dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+    }
+
+    document.addEventListener("click", function (event) {
+      const isClickInside = document.querySelector(".profile-container").contains(event.target);
+      if (!isClickInside) {
+        document.getElementById("profileDropdown").style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,586 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BinBuddy</title>
+  <link rel="icon" href="{% static 'images/logo.webp' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<style>
+    html {
+      scroll-behavior: smooth;
+    }
+   body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header/Nav Styling */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100px; /* adjust this value as needed */
+  padding: 0 2rem; /* keep horizontal padding */
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* increased gap for better spacing */
+  animation: fadeIn 1.5s ease-out; /* animation for the whole logo */
+}
+
+/* Logo title styling */
+.logo-title h1 {
+  font-size: 2rem; /* increased font size for better visibility */
+  font-family: 'Kaushan Script', cursive;
+  margin: 0;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+  display: inline-block;
+  position: relative;
+  animation: colorChange 3s ease-in-out infinite; /* apply color change animation */
+}
+
+/* Half color text effect */
+.logo-title h1 span {
+  display: inline-block;
+}
+
+.logo-title h1 span:first-child {
+  color: #ff5e62; /* First half color */
+  animation: firstColorChange 3s ease-in-out infinite; /* animate the first half */
+}
+
+.logo-title h1 span:last-child {
+  color: #66bb6a; /* Second half color */
+  animation: secondColorChange 3s ease-in-out infinite; /* animate the second half */
+}
+
+/* Hover effect for logo title */
+.logo-title h1:hover {
+  transform: scale(1.05); /* slightly enlarge on hover */
+  text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.3); /* stronger shadow on hover */
+}
+
+/* Circle icon styling */
+.logo-title .icon {
+  width: 60px; /* size of the circle */
+  height: 60px;
+  border-radius: 50%; /* circular shape */
+  background-color: #2e7d32;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* Ensures image stays inside circle */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease-in-out; /* smooth transition for hover effect */
+}
+
+.logo-title .icon img {
+  width: 100%; /* makes the image take up the full circle */
+  height: auto;
+}
+
+/* Hover effect for circle icon */
+.logo-title .icon:hover {
+  background-color: #66bb6a; /* change background color on hover */
+  transform: scale(1.1); /* slightly enlarge the circle on hover */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); /* stronger shadow on hover */
+}
+
+/* Animation for fading in */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* First half color change animation */
+@keyframes firstColorChange {
+  0% {
+    color: #ff5e62;
+  }
+  50% {
+    color: #ffb199;
+  }
+  100% {
+    color: #ff5e62;
+  }
+}
+
+/* Second half color change animation */
+@keyframes secondColorChange {
+  0% {
+    color: #66bb6a;
+  }
+  50% {
+    color: #ffb74d;
+  }
+  100% {
+    color: #66bb6a;
+  }
+}
+
+
+
+    nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #2e7d32;
+  font-size: large;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+nav ul li a .home-text {
+  opacity: 0; /* Initially hide text */
+  transition: opacity 0.3s ease;
+  margin-left: 10px; /* Space between the icon and text */
+  font-size: large;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  background-color: #e0e0e0;
+  transform: scale(1.05);
+}
+
+nav ul li a:hover .home-text {
+  opacity: 1; /* Show text when hovered */
+}
+
+nav ul li a .home-icon {
+  width: 24px; /* Adjust size of the icon */
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+
+nav ul li a:hover .home-icon {
+  transform: rotate(360deg); /* Add a rotation effect for the icon */
+}
+
+.heading {
+  text-align: center;
+  padding: 10px 200px;
+  background: #e0f2f1;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  max-width: 70%;
+  margin: 2rem auto;
+  perspective: 1000px;
+  position: relative;
+  overflow: hidden;
+  animation: flipIn 1.2s ease-out forwards;
+}
+
+.heading h1 {
+  font-size: 1.5rem;
+  font-family: 'Kaushan Script', cursive;
+  font-weight: bold;
+  background: linear-gradient(90deg, black, #66bb6a);
+  -webkit-text-fill-color: transparent;
+  animation: shineText 4s ease-in-out infinite, popUp 1.2s ease-out forwards;
+  position: relative;
+}
+
+/* Flip entrance */
+@keyframes flipIn {
+  0% {
+    transform: rotateX(-90deg);
+    opacity: 0;
+  }
+  60% {
+    transform: rotateX(20deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+/* Pop-up effect */
+@keyframes popUp {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Text shimmer effect */
+@keyframes shineText {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.heading h1 {
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Optional light sweep across the heading */
+.heading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+  transform: skewX(-20deg);
+  animation: lightSweep 3s infinite ease-in-out;
+}
+
+@keyframes lightSweep {
+  0% {
+    left: -50%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+
+
+
+/* Container to hold the cards */
+.category-container {
+  display: flex;
+  justify-content: space-between; /* Evenly space the cards across the width */
+  gap: 2rem; /* Adds space between each card */
+  max-width: 100%;
+  padding: 2rem 5%;
+  box-sizing: border-box;
+}
+
+/* Waste Category Cards */
+.category-section {
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  flex: 1; /* Ensures cards take up equal space */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  transform: translateY(40px);
+  opacity: 0;
+  animation: fadeSlideUp 1s ease forwards;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease; /* Added background-color transition */
+  max-width: 300px;
+}
+
+/* Gradient backgrounds */
+.biodegradable {
+  background: linear-gradient(145deg, #e9fbe9, #d2f8d2);
+  animation-delay: 0.1s;
+}
+
+.non-biodegradable {
+  background: linear-gradient(145deg, #e7f3fb, #d6eaff);
+  animation-delay: 0.3s;
+}
+
+.hazardous {
+  background: linear-gradient(145deg, #fff3e0, #ffe8cc);
+  color: #333;
+  animation-delay: 0.5s;
+}
+
+/* Hover animation for zoom in, color change, and shadow effect */
+.category-section:hover {
+  transform: scale(1.1); /* Prominent zoom effect */
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15); /* Stronger shadow effect */
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease; /* Transition for zoom, shadow, and background color */
+}
+
+/* Biodegradable card hover color change */
+.biodegradable:hover {
+  background: linear-gradient(145deg, #d0f5d0, #b2f8b2); /* Lighter or different shade of green */
+}
+
+/* Non-Biodegradable card hover color change */
+.non-biodegradable:hover {
+  background: linear-gradient(145deg, #c0d8f7, #a3c9f7); /* Lighter or different shade of blue */
+}
+
+/* Hazardous card hover color change */
+.hazardous:hover {
+  background: linear-gradient(145deg, #ffe0a5, #ffd68c); /* Lighter or different shade of yellow */
+}
+
+/* Animated headers */
+.category-section h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-family: 'Kaushan Script', cursive;
+  margin-bottom: 1rem;
+  animation: headerPop 0.8s ease forwards;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Glow on hover */
+.category-section:hover h2 {
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  color: #000;
+}
+
+.category-section ul {
+  padding-left: 1.4rem;
+}
+
+.category-section ul li {
+  margin-bottom: 0.6rem;
+  line-height: 1.8;
+  position: relative;
+  padding-left: 1.5rem;
+  font-family: 'Cascadia Mono';
+}
+
+
+/* List bullet icons */
+.biodegradable ul li::before {
+  content: "🌿";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1rem;
+
+}
+
+.non-biodegradable ul li::before {
+  content: "🔷";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1rem;
+
+}
+
+.hazardous ul li::before {
+  content: "⚠️";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1rem;
+
+}
+
+/* Footer */
+footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 40px;
+    }
+
+
+/* Animations */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideFadeDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes headerPop {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .heading h1 {
+    font-size: 2.2rem;
+  }
+
+  .category-section {
+    padding: 1.5rem;
+    margin: 1.5rem 1rem;
+  }
+
+  .category-container {
+    flex-direction: column; /* Stacks the cards vertically on smaller screens */
+  }
+}
+
+</style>
+</head>
+
+
+  
+  <body>
+
+    <!-- Header Section -->
+   <!-- Header Section -->
+  <header>
+    <div class="logo-title">
+      <div class="icon">
+        <img src="{% static 'images/icon.jpeg' %}" alt="BinBuddy Logo">
+      </div>
+      <h1><span>Bin</span><span>Buddy</span></h1>
+      </div>
+    <nav>
+      <ul>
+        <li>
+          <a href="{% url 'front' %}" class="home-link" style="margin-right: 400px;">
+            <img src="{% static 'images/building.png' %}" alt="Home Icon" class="home-icon" style="width: 32px; height: 32px;">
+            <span class="home-text">Home</span>
+          </a>
+        </li>
+        
+        
+        <li><a href="{% url 'login' %}" style="margin-right: 100px;">Login</a></li>
+      </ul>
+    </nav>
+  </header> 
+    
+    <!-- Page Heading -->
+<div class="heading">
+    <h1>Waste Categories</h1>
+  </div>
+  
+    
+    <!-- Waste Categories Sections -->
+<div class="category-container">
+    <div class="category-section biodegradable">
+      <h2>Biodegradable Waste</h2>
+      <ul>
+        <li>Kitchen waste</li>
+        <li>Garden leaves</li>
+        <li>Wood clippings</li>
+        <li>Flower waste</li>
+        <li>Grass cuttings</li>
+        <li>Tea leaves</li>
+        <li>Coconut shells</li>
+        <li>Fruit peels</li>
+      </ul>
+    </div>
+  
+    <div class="category-section non-biodegradable">
+      <h2>Non-Biodegradable Waste</h2>
+      <ul>
+        <li>Plastic bottles</li>
+        <li>Aluminum cans</li>
+        <li>Styrofoam</li>
+        <li>Glass bottles</li>
+        <li>Plastic bags</li>
+        <li>Cardboard boxes</li>
+        <li>Metal cans</li>
+        <li>Rubber items</li>
+      </ul>
+    </div>
+  
+    <div class="category-section hazardous">
+      <h2>Hazardous Waste</h2>
+      <ul>
+        <li>Batteries</li>
+        <li>Paint containers</li>
+        <li>Bleach bottles</li>
+        <li>Cleaning agents</li>
+        <li>Oil filters</li>
+        <li>Expired medicines</li>
+        <li>Pesticide containers</li>
+        <li>Mercury products</li>
+        
+      </ul>
+    </div>
+  </div>
+  <!-- Header Section -->
+  <div class="heading">
+    <h1>Waste Disposal Tips</h1>
+</div>
+
+
+<div class="category-container">
+  <!-- Biodegradable Waste Disposal -->
+    <div class="category-section biodegradable">
+        <h2>Biodegradable Waste</h2>
+        <ul>
+            <li>Separate biodegradable waste from plastics.</li>
+            <li>Use compost bins for food waste.</li>
+            <li>Turn garden waste into mulch.</li>
+        </ul>
+    </div>
+
+    <!-- Non-Biodegradable Waste Disposal -->
+    <div class="category-section non-biodegradable">
+        <h2>Non-Biodegradable Waste</h2>
+        <ul>
+            <li>Reuse plastic bottles and bags.</li>
+            <li>Sort glass and metal for recycling.</li>
+            <li>Avoid single-use plastics.</li>
+        </ul>
+    </div>
+
+    <!-- Hazardous Waste Disposal -->
+    <div class="category-section hazardous">
+        <h2>Hazardous Waste</h2>
+        <ul>
+            <li>Take e-waste to authorized collection centers.</li>
+            <li>Do not mix hazardous waste with general waste.</li>
+            <li>Use designated drop-off sites for chemicals and batteries.</li>
+        </ul>
+    </div>
+</div>
+  
+    
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 BinBuddy - Waste Management Solutions</p>
+    </footer>
+    
+    </body>
+    </html>

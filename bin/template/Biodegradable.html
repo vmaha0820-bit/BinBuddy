@@ -1,0 +1,569 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Biodegradable Waste Pickup</title>
+    <link rel="icon" href="{% static 'images/icon.jpeg' %}" />
+    <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet" />
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Kaushan Script', cursive;
+            background: url("{% static 'images/bio.jpg' %}") no-repeat center center/cover;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100px;
+            padding: 0 2rem;
+            background-color: #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .logo-title h1 {
+            font-size: 2rem;
+            font-family: 'Kaushan Script', cursive;
+            margin: 0;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+            display: inline-block;
+            animation: colorChange 3s ease-in-out infinite;
+        }
+
+        .logo-title h1 span:first-child {
+            color: #ff5e62;
+            animation: firstColorChange 3s ease-in-out infinite;
+        }
+
+        .logo-title h1 span:last-child {
+            color: #66bb6a;
+            animation: secondColorChange 3s ease-in-out infinite;
+        }
+
+        .logo-title .icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #2e7d32;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .logo-title .icon img {
+            width: 100%;
+            height: auto;
+        }
+        @keyframes firstColorChange {
+            0% { color: #ff5e62; }
+            50% { color: #ffb199; }
+            100% { color: #ff5e62; }
+        }
+
+        @keyframes secondColorChange {
+            0% { color: #66bb6a; }
+            50% { color: #ffb74d; }
+            100% { color: #66bb6a; }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            margin-right: 200px;
+            color: #2e7d32;
+            font-size: large;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        nav ul li a .home-text {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            margin-left: 10px;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #e0e0e0;
+            transform: scale(1.05);
+        }
+
+        nav ul li a:hover .home-text {
+            opacity: 1;
+        }
+
+        nav ul li a .home-icon {
+            width: 34px;
+            height: 34px;
+            transition: transform 0.3s ease;
+        }
+
+        nav ul li a:hover .home-icon {
+            transform: rotate(360deg);
+        }
+
+        .profile-container {
+            position: relative;
+        }
+
+        .profile-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .profile-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            width: 180px;
+            padding: 1rem;
+            display: none;
+            flex-direction: column;
+            align-items: flex-start;
+            z-index: 1000;
+        }
+
+        .profile-dropdown p {
+            margin: 0 0 0.5rem 0;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .profile-dropdown button {
+            width: 100%;
+            padding: 0.5rem;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .profile-dropdown button:hover {
+            background-color: #66bb6a;
+        }
+
+ /* Wrapper to manage layout */
+ .body-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 40px;
+    margin-top: 40px;
+    padding: 0 40px;
+}
+
+/* The box (container) */
+.container {
+    padding: 30px;
+    width: 350px;
+    height: 250px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, margin-left 0.5s ease;
+    animation: slideFade 1s ease-out;
+    margin-top: 100px;
+    
+}
+
+/* Move container left when plant list appears */
+.body-wrapper.show-plants .container {
+    margin-left: -400px;
+
+}
+
+
+
+/* Dropdown & button */
+select, button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 10px;
+    font-size: 18px;
+    background-color: lightgoldenrodyellow;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+button {
+    background: #2e7d32;
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1b5e20;
+}
+#plants {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+    row-gap: 30px; /* or any value you prefer */
+
+}
+
+/* Plant list */
+#plant-list {
+    display: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+    margin-top: 100px;
+    max-width: 50px;
+
+
+}
+
+.body-wrapper.show-plants #plant-list {
+    display: flex;
+}
+
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.plant-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(145deg, #e9fbe9, #d2f8d2);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 100%;
+    height: 320px;
+    transition: transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+    animation: fadeInScale 0.8s ease-in-out;
+    animation-delay: 0.1s;
+    animation-fill-mode: forwards;
+    opacity: 0; /* Start hidden for animation */
+}
+
+/* Hover effect */
+.plant-info:hover {
+    transform: scale(1.05);
+    background: linear-gradient(145deg, #c1f0c1, #a9e6a9);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+
+.plant-info img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+
+
+.plant-text {
+    font-size: 16px;
+    font-family: 'Kaushan Script', cursive;
+    margin-bottom: 10px;
+}
+
+.plant-text h4 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.plant-text p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+@keyframes slideFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.plant-button {
+    padding: 10px 20px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+    margin-left: 10px;
+    font-family: 'Open Sans', sans-serif;
+    text-decoration: none; /* Removes underline */
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    animation: slideFadeIn 0.7s ease forwards;
+    animation-delay: 0.2s;
+    opacity: 0; /* For initial animation */
+}
+
+.plant-button:link,
+.plant-button:visited {
+    text-decoration: none;
+    color: white;
+}
+
+
+/* Hover effect */
+.plant-button:hover {
+    background: #004d40;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 77, 64, 0.3);
+}
+
+
+footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 130px;
+      color:lightgreen;
+    }
+       
+        
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo-title">
+        <div class="icon">
+            <img src="{% static 'images/icon.jpeg' %}" alt="BinBuddy Logo" />
+        </div>
+        <h1><span>Bin</span><span>Buddy</span></h1>
+    </div>
+    <nav>
+        <ul>
+            <li>
+                <a href="{% url 'home' %}">
+                    <img src="{% static 'images/building.png' %}" class="home-icon" />
+                    <span class="home-text">Home</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <div class="profile-container">
+        <div class="profile-icon" onclick="toggleDropdown()">
+            <img src="{% static 'images/profile.png' %}" alt="Profile" />
+        </div>
+        <div class="profile-dropdown" id="profileDropdown">
+            <p>{{ request.user.username }}</p>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+
+
+<div class="body-wrapper">
+    <!-- Left Container for Area Selection -->
+    <div class="container">
+        <h2>Select an area to view plants</h2>
+         
+        <label for="address">Select Your Area:</label>
+        <select id="address" required>
+            <option value="" disabled selected>Select your area</option>
+            <option value="Indiranagar">Indiranagar</option>
+            <option value="Whitefield">Whitefield</option>
+            <option value="Electronic City">Electronic City</option>
+            <option value="Koramangala">Koramangala</option>
+        </select>
+
+        <button onclick="showPlants()">Show Plants</button>
+    </div>
+
+    <!-- Right side plant list -->
+    <div id="plant-list" class="plant-list">
+        <div id="plants">
+            <!-- Dynamically generated plant items go here -->
+        </div>
+    </div>
+</div>
+
+<script>
+    const staticBaseUrl = "{% static 'images/' %}";
+    const plantData = {
+        "Indiranagar": [
+            { name: "Green Earth Compost", address: "123 Green St, Near CMH Road, Indiranagar", page: "{% url 'biocalc' %}",image:"bio1.jpeg" },
+            { name: "EcoWaste Solutions", address: "456 Eco Rd, Opp. BDA Complex, Indiranagar", page: "{% url 'biocalc' %}" ,image:"bio2.jpeg"},
+            { name: "Nature's Recycle Hub", address: "789 Nature Ln, Next to Metro Station, Indiranagar", page: "{% url 'biocalc' %}" ,image:"bio3.jpeg"},
+            { name: "BioBin Plant", address: "101 Bio St, Beside 12th Main Road Indiranagar", page: "{% url 'biocalc' %}",image:"bio4.jpeg" }
+        ],
+        "Whitefield": [
+            { name: "Whitefield BioPlant", address: "321 Whitefield Rd, Near ITPL", page: "{% url 'biocalc' %}" ,image:"bio5.jpeg"},
+            { name: "Green Future Composting", address: "654 Green Way, Opp. Forum Mall", page: "{% url 'biocalc' %}" ,image:"bio6.jpeg"},
+            { name: "Eco-Friendly Solutions", address: "987 Eco Blvd, Next to SAP Labs", page: "{% url 'biocalc' %}" ,image:"bio7.jpeg"},
+            { name: "Sustainable Waste Hub", address: "111 Sustainability Ln, Beside Prestige Park", page: "{% url 'biocalc' %}",image:"bio8.jpeg" }
+        ],
+        "Electronic City": [
+            { name: "E-City Biodegradable", address: "222 E-City Main Rd, Near Infosys", page: "{% url 'biocalc' %}",image:"bio9.jpeg" },
+            { name: "Green Electronics Waste", address: "6333 Tech Park, Opp. Wipro Campus", page: "{% url 'biocalc' %}" ,image:"bio10.jpeg"},
+            { name: "Renewable Waste Solutions", address: "4444 Eco Plaza, Next to Metro Station", page: "{% url 'biocalc' %}" ,image:"bio11.jpeg"},
+            { name: "Clean Earth E-City", address: "9999 Green St, Next to Electronic City", page: "{% url 'biocalc' %}" ,image:"bio12.jpeg"}
+        ],
+            
+        "Koramangala": [
+            { name: "Koramangala Compost Hub", address: "1001 Koramangala Rd, Near Sony Signal", page: "{% url 'biocalc' %}", image: "bio13.jpeg" },
+            { name: "Eco Koramangala", address: "2020 Eco Street, Opp. Raheja Arcade", page: "{% url 'biocalc' %}", image: "bio14.jpeg" },
+            { name: "Bio Solutions Center", address: "3033 Recycle Ave, Next to Forum Mall", page: "{% url 'biocalc' %}", image: "bio15.jpeg" },
+            { name: "Green Cycle Waste", address: "4044 Compost Blvd, Beside Oasis Mall", page: "{% url 'biocalc' %}", image: "bio16.jpeg" }
+        ]
+    };
+
+    function showPlants() {
+        const area = document.getElementById("address").value;
+        const plantList = document.getElementById("plants");
+        const bodyWrapper = document.querySelector(".body-wrapper");
+
+        // Clear previous content
+        plantList.innerHTML = "";
+
+        if (plantData[area]) {
+            plantData[area].forEach(plant => {
+                const plantCard = document.createElement("div");
+                plantCard.className = "plant-info";
+
+                plantCard.innerHTML = `
+                    <img src="${staticBaseUrl}${plant.image}" alt="${plant.name}" />
+                    <div class="plant-text">
+                        <h4>${plant.name}</h4>
+                        <p>${plant.address}</p>
+                    </div>
+                    <a href="${plant.page}" class="plant-button">Schedule Pickup</a>
+                `;
+                plantList.appendChild(plantCard);
+            });
+
+            // Show the plant list and move container left
+            bodyWrapper.classList.add("show-plants");
+        } else {
+            plantList.innerHTML = "<p>No plants found for selected area.</p>";
+            bodyWrapper.classList.remove("show-plants");
+        }
+    }
+
+    function toggleDropdown() {
+        const dropdown = document.getElementById("profileDropdown");
+        dropdown.style.display = dropdown.style.display === "flex" ? "none" : "flex";
+    }
+
+    // Optional: Hide dropdown when clicking outside
+    window.addEventListener("click", function(e) {
+        const dropdown = document.getElementById("profileDropdown");
+        const profileIcon = document.querySelector(".profile-icon");
+
+        if (!dropdown.contains(e.target) && !profileIcon.contains(e.target)) {
+            dropdown.style.display = "none";
+        }
+    });
+</script>
+
+<footer>
+    <p>© 2025 BinBuddy. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

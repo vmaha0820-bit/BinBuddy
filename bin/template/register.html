@@ -1,0 +1,557 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BinBuddy - Register</title>
+  <link rel="icon" href="{% static 'images/icon.jpeg' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet">
+  <style>
+  html, body {
+  scroll-behavior: smooth;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #fffaf3;
+}
+
+header.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  animation: fadeInDown 0.8s ease;
+}
+
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  animation: fadeIn 1.5s ease-out;
+}
+
+.logo-title h1 {
+  font-size: 2rem;
+  font-family: 'Kaushan Script', cursive;
+  margin: 0;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+  display: inline-block;
+  position: relative;
+  animation: colorChange 3s ease-in-out infinite;
+}
+
+.logo-title h1 span:first-child {
+  color: #ff5e62;
+  animation: firstColorChange 3s ease-in-out infinite;
+}
+
+.logo-title h1 span:last-child {
+  color: #66bb6a;
+  animation: secondColorChange 3s ease-in-out infinite;
+}
+
+.logo-title h1:hover {
+  transform: scale(1.05);
+  text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.logo-title .icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #2e7d32;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease-in-out;
+}
+
+.logo-title .icon img {
+  width: 100%;
+  height: auto;
+}
+
+.logo-title .icon:hover {
+  background-color: #66bb6a;
+  transform: scale(1.1);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  margin-left: 20px;
+}
+
+nav ul li a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #2e7d32;
+  font-size: large;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+nav ul li a .home-text {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  margin-left: 10px;
+  font-size: large;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  background-color: #e0e0e0;
+  transform: scale(1.05);
+}
+
+nav ul li a:hover .home-text {
+  opacity: 1;
+}
+
+nav ul li a .home-icon {
+  width: 34px;
+  height: 34px;
+  transition: transform 0.3s ease;
+}
+
+nav ul li a:hover .home-icon {
+  transform: rotate(360deg);
+}
+
+.main-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+  padding: 20px;
+}
+
+.login-wrapper {
+  display: flex;
+  width: 80%;
+  max-width: 1000px;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: fadeInUp 1s ease;
+  background: linear-gradient(to bottom, #80d8ff, #00bfff);
+  min-height: 500px;
+  box-shadow: 0 0 25px rgba(0, 191, 255, 0.7);
+}
+
+.left-section, .right-section {
+  flex: 1;
+  padding: 20px;
+}
+
+.left-section {
+  background-color: white;
+  color: black;
+  border-radius: 12px 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.left-section h3 {
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+  position: relative;
+  width: 80%;
+}
+
+.input-group input {
+  width: 100%;
+  max-width: 300px;
+  padding: 10px 35px 10px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.input-group .fas {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+}
+
+.login-btn {
+  background-color: #00bfff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.login-btn:hover {
+  background-color: #008ecc;
+  box-shadow: 0 0 15px #00bfff;
+}
+
+.right-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #00bfff;
+  color: white;
+  animation: fadeInLeft 1s ease-in-out;
+  text-align: center;
+}
+
+.right-section h2 {
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+.right-section p {
+  font-size: 1.1em;
+  margin-bottom: 20px;
+}
+
+.register-btn {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.register-btn:hover {
+  background-color: #00bfff;
+  color: white;
+  box-shadow: 0 0 15px #00bfff;
+}
+
+.left-section {
+  background-color: #ffffff;
+  color: #333333;
+  border-radius: 12px 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  position: relative;
+  animation: slideInLeft 0.8s ease-out forwards;
+  transform: translateX(-20%);
+}
+
+.left-section h3 {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #00bfff;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  text-align: center;
+  animation: fadeInDown 1s ease-in-out;
+}
+
+/* Text box and label styling */
+/* Label for text fields */
+/* Text box and label styling */
+form {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.input-group {
+  position: relative;
+  margin: 30px 0;
+  width: 100%;
+  max-width: 300px;
+  z-index: 0;
+  border-radius: 12px;
+  padding: 2px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  background: white;
+  position: relative;
+  z-index: 1;
+}
+
+.input-group label {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  background: #fff;
+  padding: 1px 5px;
+  transition: transform 0.3s ease, color 0.3s ease;
+  pointer-events: none;
+  color: #999;
+  z-index: 2;
+}
+
+.input-group input:focus + label,
+.input-group input.not-empty + label,
+.input-group textarea:focus + label,
+.input-group textarea.not-empty + label {
+  transform: translateY(-25px);
+  color: #0051ff;
+}
+
+
+
+
+/* Register button styling */
+.login-btn {
+  background-color: #00bfff;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 1.2em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 300px;
+  box-shadow: 0 4px 10px rgba(0, 191, 255, 0.3);
+}
+
+.login-btn:hover {
+  background-color: #008ecc;
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0, 191, 255, 0.5);
+}
+
+/* Heading styling */
+.left-section h3 {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #00bfff;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  text-align: center;
+  animation: fadeInDown 1s ease-in-out;
+}
+
+/* Keyframe animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes firstColorChange {
+  0% {
+    color: #ff5e62;
+  }
+  50% {
+    color: #ffb199;
+  }
+  100% {
+    color: #ff5e62;
+  }
+}
+
+@keyframes secondColorChange {
+  0% {
+    color: #66bb6a;
+  }
+  50% {
+    color: #ffb74d;
+  }
+  100% {
+    color: #66bb6a;
+  }
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  margin-top: 40px;
+}
+
+form .mb-3 {
+  margin-bottom: 1.5rem;
+}
+
+form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #333;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form textarea {
+  width: 100%;
+  padding: 12px;
+  font-size: 1em;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-sizing: border-box;
+  transition: border 0.3s ease, background-color 0.3s ease;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: #00bfff;
+  background-color: #fff;
+  outline: none;
+}
+
+.text-danger {
+  color: red;
+  font-size: 0.9em;
+  margin-top: 0.25rem;
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo-title">
+    <div class="icon">
+      <img src="{% static 'images/icon.jpeg' %}" alt="BinBuddy Logo">
+    </div>
+    <h1><span>Bin</span><span>Buddy</span></h1>
+  </div>
+  <nav>
+    <ul>
+      <li>
+        <a href="{% url 'front' %}">
+          <img src="{% static 'images/building.png' %}" alt="Home Icon" class="home-icon">
+          <span class="home-text">Home</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<div class="main-container">
+  <div class="login-wrapper">
+    <div class="left-section">
+      <h3>Register</h3>
+      
+        <form method="POST" class="form">
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="input-group">
+      {{ field }}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {% if field.errors %}
+        <div class="text-danger">{{ field.errors|striptags }}</div>
+      {% endif %}
+    </div>
+  {% endfor %}
+  <button type="submit" class="login-btn">Register</button>
+
+
+      </form>
+
+
+      
+
+    </div>
+    <div class="right-section">
+      <h2>Join BinBuddy</h2>
+      <p>Waste Management made easy for everyone</p>
+      <a href="{% url 'login' %}" class="register-btn">Already have an account? Log in</a>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".input-group input, .input-group textarea").forEach(function (input) {
+    if (input.value.trim() !== "") {
+      input.classList.add("not-empty");
+    }
+
+    input.addEventListener("input", function () {
+      if (input.value.trim() !== "") {
+        input.classList.add("not-empty");
+      } else {
+        input.classList.remove("not-empty");
+      }
+    });
+  });
+});
+
+</script>
+
+
+
+<footer>
+  <p>&copy; 2025 BinBuddy | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
